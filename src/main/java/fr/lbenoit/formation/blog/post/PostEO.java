@@ -1,27 +1,42 @@
-package fr.lbenoit.formation.blog.model;
+package fr.lbenoit.formation.blog.post;
 
-public class Post {
-    private int id;
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "post")
+public class PostEO {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column(nullable = false)
     private String titre;
+
+    @Column(nullable = false)
     private String contenu;
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
-    public void setId(int id) {
+
+    public void setId(Integer id) {
         this.id = id;
     }
+
     public String getTitre() {
         return titre;
     }
+
     public void setTitre(String titre) {
         this.titre = titre;
     }
+
     public String getContenu() {
         return contenu;
     }
+
     public void setContenu(String contenu) {
         this.contenu = contenu;
     }
-
 }
